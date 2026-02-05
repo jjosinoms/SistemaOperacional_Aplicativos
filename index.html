@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 7 - Web Simulator</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS (v9 - cache bust) -->
+    <link href="css/windows7.css?v=9" rel="stylesheet">
+    <link href="css/apps.css?v=9" rel="stylesheet">
+</head>
+<body>
+    <!-- Boot Screen -->
+    <div id="bootScreen" class="boot-screen">
+        <div class="boot-content">
+            <div class="windows-logo">
+                <div class="logo-squares">
+                    <div class="square red"></div>
+                    <div class="square green"></div>
+                    <div class="square blue"></div>
+                    <div class="square yellow"></div>
+                </div>
+            </div>
+            <div class="boot-text">Starting Windows...</div>
+            <div class="boot-loader">
+                <div class="loader-dots">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop -->
+    <div id="desktop" class="desktop" style="display: none;">
+        <!-- Desktop Icons -->
+        <div class="desktop-icons">
+            <div class="desktop-icon" data-app="file-explorer">
+                <div class="icon-image">
+                    <i class="bi bi-folder-fill"></i>
+                </div>
+                <span class="icon-label">Computer</span>
+            </div>
+            <div class="desktop-icon" data-app="task-manager">
+                <div class="icon-image">
+                    <i class="bi bi-activity"></i>
+                </div>
+                <span class="icon-label">Task Manager</span>
+            </div>
+            <div class="desktop-icon" data-app="calculator">
+                <div class="icon-image">
+                    <i class="bi bi-calculator-fill"></i>
+                </div>
+                <span class="icon-label">Calculator</span>
+            </div>
+            <div class="desktop-icon" data-app="notepad">
+                <div class="icon-image">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                </div>
+                <span class="icon-label">Notepad</span>
+            </div>
+            <div class="desktop-icon" data-app="settings">
+                <div class="icon-image">
+                    <i class="bi bi-gear-fill"></i>
+                </div>
+                <span class="icon-label">Control Panel</span>
+            </div>
+            <div class="desktop-icon" data-app="browser">
+                <div class="icon-image">
+                    <i class="bi bi-globe"></i>
+                </div>
+                <span class="icon-label">Internet</span>
+            </div>
+            <div class="desktop-icon" data-app="terminal">
+                <div class="icon-image">
+                    <i class="bi bi-terminal-fill"></i>
+                </div>
+                <span class="icon-label">CMD</span>
+            </div>
+            <div class="desktop-icon" data-app="paint">
+                <div class="icon-image">
+                    <i class="bi bi-palette-fill"></i>
+                </div>
+                <span class="icon-label">Paint</span>
+            </div>
+            <div class="desktop-icon" data-app="app-launcher">
+                <div class="icon-image">
+                    <i class="bi bi-grid-3x3-gap-fill"></i>
+                </div>
+                <span class="icon-label">Apps</span>
+            </div>
+        </div>
+
+        <!-- Windows Container -->
+        <div id="windowsContainer" class="windows-container"></div>
+
+        <!-- Taskbar -->
+        <div class="taskbar">
+            <!-- Start Button -->
+            <button class="start-button" id="startButton">
+                <div class="start-orb">
+                    <div class="orb-inner">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="#fff" d="M3 12V3h9v9H3zm0 9v-9h9v9H3zm9 0v-9h9v9h-9zm0-9V3h9v9h-9z"/>
+                        </svg>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Quick Launch -->
+            <div class="quick-launch">
+                <div class="taskbar-pin" data-app="file-explorer" title="Windows Explorer">
+                    <i class="bi bi-folder-fill"></i>
+                </div>
+                <div class="taskbar-pin" data-app="browser" title="Internet Explorer">
+                    <i class="bi bi-globe"></i>
+                </div>
+            </div>
+
+            <!-- Taskbar Items -->
+            <div class="taskbar-items" id="taskbarItems"></div>
+
+            <!-- System Tray -->
+            <div class="system-tray">
+                <div class="tray-icons">
+                    <i class="bi bi-volume-up-fill" id="volumeIcon" title="Volume"></i>
+                    <i class="bi bi-wifi" title="Network"></i>
+                    <i class="bi bi-battery-full" title="Battery: 100%"></i>
+                </div>
+                <div class="tray-separator"></div>
+                <div class="clock" id="clock">
+                    <div class="time">00:00</div>
+                    <div class="date">01/01/2024</div>
+                </div>
+                <div class="show-desktop" id="showDesktop" title="Show Desktop"></div>
+            </div>
+        </div>
+
+        <!-- Start Menu -->
+        <div class="start-menu" id="startMenu">
+            <div class="start-menu-left">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                    <span class="user-name">User</span>
+                </div>
+                <div class="start-menu-divider"></div>
+                <div class="start-menu-items">
+                    <div class="start-menu-item" data-app="file-explorer">
+                        <i class="bi bi-folder-fill"></i>
+                        <span>Computer</span>
+                    </div>
+                    <div class="start-menu-item" data-app="notepad">
+                        <i class="bi bi-file-earmark-text-fill"></i>
+                        <span>Notepad</span>
+                    </div>
+                    <div class="start-menu-item" data-app="calculator">
+                        <i class="bi bi-calculator-fill"></i>
+                        <span>Calculator</span>
+                    </div>
+                    <div class="start-menu-item" data-app="paint">
+                        <i class="bi bi-palette-fill"></i>
+                        <span>Paint</span>
+                    </div>
+                    <div class="start-menu-item" data-app="terminal">
+                        <i class="bi bi-terminal-fill"></i>
+                        <span>Command Prompt</span>
+                    </div>
+                    <div class="start-menu-item" data-app="task-manager">
+                        <i class="bi bi-activity"></i>
+                        <span>Task Manager</span>
+                    </div>
+                </div>
+            </div>
+            <div class="start-menu-right">
+                <div class="start-menu-item" data-app="file-explorer" data-path="documents">
+                    <i class="bi bi-file-earmark-fill"></i>
+                    <span>Documents</span>
+                </div>
+                <div class="start-menu-item" data-app="file-explorer" data-path="pictures">
+                    <i class="bi bi-image-fill"></i>
+                    <span>Pictures</span>
+                </div>
+                <div class="start-menu-item" data-app="file-explorer" data-path="music">
+                    <i class="bi bi-music-note-beamed"></i>
+                    <span>Music</span>
+                </div>
+                <div class="start-menu-divider"></div>
+                <div class="start-menu-item" data-app="settings">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Control Panel</span>
+                </div>
+                <div class="start-menu-item" data-app="settings" data-section="devices">
+                    <i class="bi bi-printer-fill"></i>
+                    <span>Devices and Printers</span>
+                </div>
+                <div class="start-menu-divider"></div>
+                <div class="start-menu-item shutdown-item" id="shutdownBtn">
+                    <i class="bi bi-power"></i>
+                    <span>Shut down</span>
+                </div>
+            </div>
+            <div class="start-menu-search">
+                <input type="text" placeholder="Search programs and files" id="startSearch">
+                <i class="bi bi-search"></i>
+            </div>
+        </div>
+
+        <!-- Context Menu (Desktop) -->
+        <div class="context-menu" id="contextMenu">
+            <div class="context-menu-item" data-action="refresh">
+                <i class="bi bi-arrow-clockwise"></i>
+                <span>Refresh</span>
+            </div>
+            <div class="context-menu-divider"></div>
+            <div class="context-menu-item" data-action="view">
+                <i class="bi bi-grid-3x3"></i>
+                <span>View</span>
+                <i class="bi bi-chevron-right submenu-arrow"></i>
+            </div>
+            <div class="context-menu-item" data-action="sort">
+                <i class="bi bi-sort-alpha-down"></i>
+                <span>Sort by</span>
+                <i class="bi bi-chevron-right submenu-arrow"></i>
+            </div>
+            <div class="context-menu-divider"></div>
+            <div class="context-menu-item" data-action="new-folder">
+                <i class="bi bi-folder-plus"></i>
+                <span>New folder</span>
+            </div>
+            <div class="context-menu-divider"></div>
+            <div class="context-menu-item" data-action="personalize">
+                <i class="bi bi-brush"></i>
+                <span>Personalize</span>
+            </div>
+        </div>
+
+        <!-- File Context Menu (File Explorer) -->
+        <div class="context-menu" id="fileContextMenu">
+            <div class="context-menu-item" data-action="open">
+                <i class="bi bi-folder2-open"></i>
+                <span>Open</span>
+            </div>
+            <div class="context-menu-divider"></div>
+            <div class="context-menu-item" data-action="cut">
+                <i class="bi bi-scissors"></i>
+                <span>Cut</span>
+            </div>
+            <div class="context-menu-item" data-action="copy">
+                <i class="bi bi-files"></i>
+                <span>Copy</span>
+            </div>
+            <div class="context-menu-item" data-action="paste">
+                <i class="bi bi-clipboard"></i>
+                <span>Paste</span>
+            </div>
+            <div class="context-menu-divider"></div>
+            <div class="context-menu-item" data-action="rename">
+                <i class="bi bi-pencil"></i>
+                <span>Rename</span>
+            </div>
+            <div class="context-menu-item" data-action="delete">
+                <i class="bi bi-trash"></i>
+                <span>Delete</span>
+            </div>
+            <div class="context-menu-divider"></div>
+            <div class="context-menu-item" data-action="properties">
+                <i class="bi bi-info-circle"></i>
+                <span>Properties</span>
+            </div>
+        </div>
+
+        <!-- Folder Background Context Menu (File Explorer) -->
+        <div class="context-menu" id="folderContextMenu">
+            <div class="context-menu-item" data-action="new-folder">
+                <i class="bi bi-folder-plus"></i>
+                <span>New Folder</span>
+            </div>
+            <div class="context-menu-item" data-action="new-file">
+                <i class="bi bi-file-earmark-plus"></i>
+                <span>New Text File</span>
+            </div>
+            <div class="context-menu-divider"></div>
+            <div class="context-menu-item" data-action="paste">
+                <i class="bi bi-clipboard"></i>
+                <span>Paste</span>
+            </div>
+            <div class="context-menu-divider"></div>
+            <div class="context-menu-item" data-action="refresh">
+                <i class="bi bi-arrow-clockwise"></i>
+                <span>Refresh</span>
+            </div>
+            <div class="context-menu-item" data-action="properties">
+                <i class="bi bi-info-circle"></i>
+                <span>Properties</span>
+            </div>
+        </div>
+
+        <!-- Input Dialog Modal -->
+        <div class="win7-dialog-overlay" id="dialogOverlay" style="display: none;">
+            <div class="win7-dialog">
+                <div class="win7-dialog-titlebar">
+                    <span id="dialogTitle">Input</span>
+                    <button class="win7-dialog-close" id="dialogClose">&times;</button>
+                </div>
+                <div class="win7-dialog-content">
+                    <p id="dialogMessage">Enter a value:</p>
+                    <input type="text" id="dialogInput" class="win7-dialog-input">
+                </div>
+                <div class="win7-dialog-buttons">
+                    <button class="win7-dialog-btn primary" id="dialogOk">OK</button>
+                    <button class="win7-dialog-btn" id="dialogCancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shutdown Screen -->
+    <div id="shutdownScreen" class="shutdown-screen" style="display: none;">
+        <div class="shutdown-content">
+            <div class="shutdown-text">Shutting down...</div>
+            <div class="shutdown-loader"></div>
+        </div>
+    </div>
+
+    <!-- Volume Control Popup -->
+    <div class="volume-popup" id="volumePopup" style="display: none;">
+        <div class="volume-slider-container">
+            <input type="range" min="0" max="100" value="75" class="volume-slider" id="volumeSlider">
+            <div class="volume-value" id="volumeValue">75%</div>
+        </div>
+    </div>
+
+    <!-- Scripts (v9 - cache bust) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/os.js?v=9"></script>
+    <script src="js/window-manager.js?v=9"></script>
+    <script src="js/taskbar.js?v=9"></script>
+    <script src="js/apps/file-explorer.js?v=9"></script>
+    <script src="js/apps/task-manager.js?v=9"></script>
+    <script src="js/apps/calculator.js?v=9"></script>
+    <script src="js/apps/notepad.js?v=9"></script>
+    <script src="js/apps/settings.js?v=9"></script>
+    <script src="js/apps/browser.js?v=9"></script>
+    <script src="js/apps/terminal.js?v=9"></script>
+    <script src="js/apps/paint.js?v=9"></script>
+    <script src="js/tudoemum-bridge.js?v=9"></script>
+    <script src="js/apps/app-launcher.js?v=9"></script>
+    <script src="js/main.js?v=9"></script>
+</body>
+</html>
